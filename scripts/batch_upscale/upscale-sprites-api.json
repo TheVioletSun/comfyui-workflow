@@ -1,0 +1,188 @@
+{
+  "1": {
+    "inputs": {
+      "upscale_model": [
+        "3",
+        0
+      ],
+      "image": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Upscale Image (using Model)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": "warrior_old.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3": {
+    "inputs": {
+      "model_name": "4x_UltraFArt_v3_Fine.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Load Upscale Model"
+    }
+  },
+  "4": {
+    "inputs": {
+      "filename_prefix": "upscaled",
+      "images": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "5": {
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "alpha": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "JoinImageWithAlpha",
+    "_meta": {
+      "title": "Join Image with Alpha"
+    }
+  },
+  "6": {
+    "inputs": {
+      "resize_type": "scale by multiplier",
+      "resize_type.multiplier": [
+        "8",
+        0
+      ],
+      "scale_method": "area",
+      "input": [
+        "2",
+        1
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask"
+    }
+  },
+  "7": {
+    "inputs": {
+      "resize_type": "scale by multiplier",
+      "resize_type.multiplier": [
+        "20",
+        0
+      ],
+      "scale_method": "area",
+      "input": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask"
+    }
+  },
+  "8": {
+    "inputs": {
+      "value": 6
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Scale by"
+    }
+  },
+  "18": {
+    "inputs": {
+      "resize_type": "scale by multiplier",
+      "resize_type.multiplier": [
+        "8",
+        0
+      ],
+      "scale_method": "area",
+      "input": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "ResizeImageMaskNode",
+    "_meta": {
+      "title": "Resize Image/Mask"
+    }
+  },
+  "19": {
+    "inputs": {
+      "compare_view": {
+        "__value__": [
+          "",
+          ""
+        ]
+      },
+      "image_a": [
+        "5",
+        0
+      ],
+      "image_b": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "ImageCompare",
+    "_meta": {
+      "title": "Compare Images"
+    }
+  },
+  "20": {
+    "inputs": {
+      "expression": "a / b",
+      "values.a": [
+        "8",
+        0
+      ],
+      "values.b": [
+        "21",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Model scaling to scale correction"
+    }
+  },
+  "21": {
+    "inputs": {
+      "value": 4
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Model scaling factor"
+    }
+  },
+  "22": {
+    "inputs": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "class_type": "FeatherMask",
+    "_meta": {
+      "title": "Feather Mask"
+    }
+  }
+}
